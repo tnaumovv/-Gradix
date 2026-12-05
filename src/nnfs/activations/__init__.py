@@ -3,7 +3,7 @@
 import numpy as np
 from numpy.typing import ArrayLike
 
-from nnfs.tensors import Matrix, as_batch
+from nnfs.tensors import Matrix, as_batch, checked_gradient
 
 
 class Linear:
@@ -12,12 +12,22 @@ class Linear:
     def forward(self, inputs: ArrayLike) -> Matrix:
         return as_batch(inputs)
 
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        return upstream
+
 
 class ReLU:
     """Rectify negative inputs to zero."""
 
     def forward(self, inputs: ArrayLike) -> Matrix:
         return np.maximum(as_batch(inputs), 0.0)
+
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        return upstream * (batch > 0)
 
 
 class LeakyReLU:
@@ -32,6 +42,11 @@ class LeakyReLU:
         batch = as_batch(inputs)
         return np.where(batch >= 0, batch, self.slope * batch)
 
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        return upstream * np.where(batch >= 0, 1.0, self.slope)
+
 
 class Sigmoid:
     """Use exp(-abs(x)) so the exponential cannot overflow."""
@@ -41,12 +56,24 @@ class Sigmoid:
         magnitude = np.exp(-np.abs(batch))
         return np.where(batch >= 0, 1.0, magnitude) / (1.0 + magnitude)
 
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        value = self.forward(batch)
+        return upstream * value * (1.0 - value)
+
 
 class Tanh:
     """Map each input to the interval [-1, 1]."""
 
     def forward(self, inputs: ArrayLike) -> Matrix:
         return np.tanh(as_batch(inputs))
+
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        value = self.forward(batch)
+        return upstream * (1.0 - value**2)
 
 
 class Softmax:
@@ -60,3 +87,11 @@ class Softmax:
         scores = np.exp(shifted)
         probabilities: Matrix = scores / scores.sum(axis=1, keepdims=True)
         return probabilities
+
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        batch = as_batch(inputs)
+        upstream = checked_gradient(gradient, batch.shape)
+        value = self.forward(batch)
+        projection = (upstream * value).sum(axis=1, keepdims=True)
+        result: Matrix = value * (upstream - projection)
+        return result

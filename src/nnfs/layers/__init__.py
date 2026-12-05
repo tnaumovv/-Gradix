@@ -3,7 +3,7 @@
 import numpy as np
 from numpy.typing import ArrayLike
 
-from nnfs.tensors import Matrix, as_batch
+from nnfs.tensors import Matrix, as_batch, checked_gradient
 
 
 class Dense:
@@ -22,3 +22,13 @@ class Dense:
         if batch.shape[1] != self.weights.shape[0]:
             raise ValueError(f"Expected {self.weights.shape[0]} input features")
         return batch @ self.weights + self.biases
+
+    def backward(self, inputs: ArrayLike, gradient: ArrayLike) -> Matrix:
+        """Store parameter derivatives and return the input derivative."""
+        batch = as_batch(inputs)
+        if batch.shape[1] != self.weights.shape[0]:
+            raise ValueError(f"Expected {self.weights.shape[0]} input features")
+        upstream = checked_gradient(gradient, (batch.shape[0], self.weights.shape[1]))
+        self.dweights: Matrix = batch.T @ upstream
+        self.dbiases: Matrix = upstream.sum(axis=0)
+        return upstream @ self.weights.T

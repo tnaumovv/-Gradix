@@ -17,3 +17,11 @@ def as_batch(inputs: ArrayLike) -> Matrix:
     if not np.isfinite(batch).all():
         raise ValueError("Features must be finite")
     return batch
+
+
+def checked_gradient(gradient: ArrayLike, shape: tuple[int, ...]) -> Matrix:
+    """Reject accidental broadcasting in a vector-Jacobian product."""
+    values = as_batch(gradient)
+    if values.shape != shape:
+        raise ValueError(f"Expected gradient shape {shape}, got {values.shape}")
+    return values
