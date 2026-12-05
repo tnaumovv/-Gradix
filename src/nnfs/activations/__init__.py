@@ -58,4 +58,5 @@ class Softmax:
         with np.errstate(over="ignore"):
             shifted = batch - batch.max(axis=1, keepdims=True)
         scores = np.exp(shifted)
-        return scores / scores.sum(axis=1, keepdims=True)
+        probabilities: Matrix = scores / scores.sum(axis=1, keepdims=True)
+        return probabilities
