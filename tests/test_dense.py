@@ -31,3 +31,14 @@ def test_invalid_dimensions(size):
 def test_invalid_batches(batch):
     with pytest.raises(ValueError):
         Dense(2, 1).forward(batch)
+
+
+def test_dense_does_not_change_input_or_parameters():
+    batch = np.array([[-2.0, 1.0], [3.0, -4.0]])
+    original = batch.copy()
+    layer = Dense(2, 1, seed=42)
+    weights = layer.weights.copy()
+    layer.forward(batch)
+    np.testing.assert_array_equal(batch, original)
+    np.testing.assert_array_equal(layer.weights, weights)
+    np.testing.assert_array_equal(layer.biases, [0.0])

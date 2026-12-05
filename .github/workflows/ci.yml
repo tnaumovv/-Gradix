@@ -1,0 +1,21 @@
+name: Core checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install '.[dev]'
+      - run: python -I -c "from nnfs import Sequential"
+      - run: ruff check .
+      - run: mypy src
+      - run: pytest --cov=nnfs --cov-report=term-missing --cov-report=xml --cov-fail-under=90

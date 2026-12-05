@@ -29,3 +29,11 @@ def test_custom_slope():
 def test_invalid_slope(slope):
     with pytest.raises(ValueError):
         LeakyReLU(slope)
+
+
+def test_softmax_preserves_probabilities_under_row_offsets():
+    logits = np.array([[-3, 0, 2], [1, -4, 0]])
+    shifted = logits + np.array([[1000], [-1000]])
+    probabilities = Softmax().forward(logits)
+    np.testing.assert_allclose(Softmax().forward(shifted), probabilities)
+    np.testing.assert_allclose(probabilities.sum(axis=1), 1)
