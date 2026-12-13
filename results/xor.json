@@ -1,0 +1,187 @@
+{
+  "epochs": 300,
+  "batch_size": 2,
+  "adam_rate": 0.03,
+  "runs": [
+    {
+      "seed": 7,
+      "initial_std": 0.01,
+      "model": "linear",
+      "initial_loss": 0.6931477406716879,
+      "loss": 0.6931624358089543,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5015742908599249,
+        0.5032814244861198,
+        0.5019577205455774,
+        0.5036648404542134
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 19,
+      "initial_std": 0.01,
+      "model": "linear",
+      "initial_loss": 0.6931519135264935,
+      "loss": 0.6931490008693434,
+      "accuracy": 0.25,
+      "probabilities": [
+        0.5004419216754332,
+        0.4996370258816917,
+        0.49917981838221925,
+        0.4983749273961521
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 42,
+      "initial_std": 0.01,
+      "model": "linear",
+      "initial_loss": 0.6931525400315466,
+      "loss": 0.6931546269811782,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5013494516021111,
+        0.5024691801468576,
+        0.5012216969532356,
+        0.5023414276099264
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 7,
+      "initial_std": 0.01,
+      "model": "tanh",
+      "initial_loss": 0.6931471864422,
+      "loss": 0.6931564883572677,
+      "accuracy": 0.25,
+      "probabilities": [
+        0.5011809317273411,
+        0.4996381032198389,
+        0.4997080516467863,
+        0.4981789173232364
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 19,
+      "initial_std": 0.01,
+      "model": "tanh",
+      "initial_loss": 0.6931471859521792,
+      "loss": 0.6931473525729429,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5002960030523697,
+        0.5003084562509579,
+        0.5003029534488665,
+        0.5003153766668801
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 42,
+      "initial_std": 0.01,
+      "model": "tanh",
+      "initial_loss": 0.6931471850605342,
+      "loss": 0.69314964149171,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5008985470479619,
+        0.5011003372464921,
+        0.501326968706777,
+        0.5015275674820394
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 7,
+      "initial_std": 0.5,
+      "model": "linear",
+      "initial_loss": 0.694546155199425,
+      "loss": 0.6931625626572133,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5008799013017933,
+        0.5031738680408052,
+        0.5017928249179213,
+        0.5040867500518333
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 19,
+      "initial_std": 0.5,
+      "model": "linear",
+      "initial_loss": 0.7048876640873828,
+      "loss": 0.6931487707134549,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.4991467199319328,
+        0.49960371789252606,
+        0.498724899933629,
+        0.49918189660544227
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 42,
+      "initial_std": 0.5,
+      "model": "linear",
+      "initial_loss": 0.706428118313631,
+      "loss": 0.6931599840867712,
+      "accuracy": 0.5,
+      "probabilities": [
+        0.5037618337281016,
+        0.5026334966683567,
+        0.5019576028920378,
+        0.500829228444597
+      ],
+      "first_perfect_epoch": null
+    },
+    {
+      "seed": 7,
+      "initial_std": 0.5,
+      "model": "tanh",
+      "initial_loss": 0.7237609184283929,
+      "loss": 0.008053721934924511,
+      "accuracy": 1.0,
+      "probabilities": [
+        0.006366740603178251,
+        0.9920298256723351,
+        0.9923824905653937,
+        0.010127385358498648
+      ],
+      "first_perfect_epoch": 26
+    },
+    {
+      "seed": 19,
+      "initial_std": 0.5,
+      "model": "tanh",
+      "initial_loss": 0.7130177813137786,
+      "loss": 0.005995404513511876,
+      "accuracy": 1.0,
+      "probabilities": [
+        0.003958419632302651,
+        0.9927021655968116,
+        0.9947425179017821,
+        0.007391942195924133
+      ],
+      "first_perfect_epoch": 27
+    },
+    {
+      "seed": 42,
+      "initial_std": 0.5,
+      "model": "tanh",
+      "initial_loss": 0.7127062527757926,
+      "loss": 0.0060996959875853855,
+      "accuracy": 1.0,
+      "probabilities": [
+        0.007432252021922915,
+        0.9933635866054575,
+        0.9949769530665266,
+        0.005230809409253331
+      ],
+      "first_perfect_epoch": 15
+    }
+  ]
+}

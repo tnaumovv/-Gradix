@@ -60,3 +60,28 @@ def test_before_update_validation():
     with pytest.raises(ValueError):
         model.fit([[1], [2]], [0, 2], batch_size=1, shuffle=False)
     assert optimizer.steps == 0
+
+
+def test_xor_convergence_and_epoch_callback():
+    from nnfs.activations import Tanh
+
+    first, last = Dense(2, 8, seed=7), Dense(8, 1, seed=8)
+    first.weights *= 50
+    last.weights *= 50
+    model = Sequential([first, Tanh(), last])
+    model.compile(Adam(0.03), BinaryCrossEntropy(from_logits=True))
+    x = [[0, 0], [0, 1], [1, 0], [1, 1]]
+    y = [0, 1, 1, 0]
+    events = []
+    history = model.fit(
+        x,
+        y,
+        epochs=300,
+        batch_size=2,
+        seed=7,
+        callbacks=[lambda epoch, metrics: events.append((epoch, metrics))],
+    )
+    assert len(events) == 300
+    assert events[-1][0] == 299
+    assert events[-1][1]["loss"] == history["loss"][-1] < 0.02
+    np.testing.assert_equal((model.predict(x).ravel() >= 0).astype(int), y)
